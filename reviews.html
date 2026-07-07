@@ -1,0 +1,1808 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Customer Reviews - The Carpe Diem Store</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* All previous CSS from index.html remains the same */
+
+         /* Global Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary-color: #127cec;
+            --hover-primary:#2c3e50;
+            --secondary-color: #e74c3c;
+            --accent-color: #3498db;
+            --light-color: #ecf0f1;
+            --dark-color: #2c3e50;
+            --text-color: #333;
+            --text-light: #7f8c8d;
+        }
+
+        .active{
+            color: var(--secondary-color);
+        }
+
+        body {
+            color: var(--text-color);
+            background-color: #f9f9f9;
+            overflow-x: hidden;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            background-color: var(--secondary-color);
+            color: white;
+            border-radius: 30px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        .btn:hover {
+            background-color: #c0392b;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            border: 2px solid white;
+            color: white;
+        }
+
+        .btn-outline:hover {
+            background-color: white;
+            color: var(--secondary-color);
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+            position: relative;
+        }
+
+        .section-title h2 {
+            font-size: 2.5rem;
+            color: var(--dark-color);
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background-color: var(--secondary-color);
+            margin: 0 auto;
+        }
+
+        /* Header & Navigation */
+        header {
+            background-color: transparent;
+            color: white;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+        header:hover{
+            background-color: white;
+            color: black;
+        }
+
+        header:hover .logo{
+            color: var(--hover-primary);
+        }
+
+        header.scrolled {
+            background-color: rgba(255, 255, 255, 0.95);
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+            color: black;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            transition: 1s;
+        }
+
+        .logo span {
+            color: var(--secondary-color);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+
+        .nav-links li {
+            margin-left: 30px;
+            position: relative;
+        }
+
+        .nav-links a {
+            font-weight: 600;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--secondary-color);
+        }
+
+        .nav-links li::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--secondary-color);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links li:hover::after {
+            width: 100%;
+        }
+
+        .nav-icons {
+            display: flex;
+            align-items: center;
+        }
+
+        .nav-icons a {
+            margin-left: 20px;
+            font-size: 1.2rem;
+            position: relative;
+            transition: color 0.3s ease;
+        }
+
+        .nav-icons a:hover {
+            color: var(--secondary-color);
+        }
+
+        .cart-count {
+            position: absolute;
+            top: -10px;
+            right: -10px;
+            background-color: var(--secondary-color);
+            color: white;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 0.7rem;
+            font-weight: bold;
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* Hero Banner */
+        .hero {
+            height: 100vh;
+
+            display: flex;
+            align-items: center;
+            text-align: center;
+            color: white;
+            position: relative;
+
+        }
+
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+            animation: fadeInUp 1s ease;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            line-height: 1.6;
+        }
+
+        .hero-btns {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        /* Featured Products */
+        .featured {
+            padding: 100px 0;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+
+        .product-card {
+            background-color: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            position: relative;
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        .product-img {
+            height: 300px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .product-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .product-card:hover .product-img img {
+            transform: scale(1.1);
+        }
+
+        .product-badge {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            background-color: var(--secondary-color);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 30px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            z-index: 1;
+        }
+
+        .product-actions {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .product-card:hover .product-actions {
+            opacity: 1;
+        }
+
+        .product-actions button {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: white;
+            border: none;
+            color: var(--dark-color);
+            cursor: pointer;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .product-actions button:hover {
+            background-color: var(--secondary-color);
+            color: white;
+        }
+
+        .product-info {
+            padding: 20px;
+        }
+
+        .product-category {
+            color: var(--text-light);
+            font-size: 0.9rem;
+            margin-bottom: 5px;
+        }
+
+        .product-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+            transition: color 0.3s ease;
+        }
+
+        .product-title:hover {
+            color: var(--secondary-color);
+        }
+
+        .product-price {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .current-price {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--secondary-color);
+        }
+
+        .old-price {
+            font-size: 0.9rem;
+            color: var(--text-light);
+            text-decoration: line-through;
+        }
+
+        /* Newsletter */
+        .newsletter {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 80px 0;
+            text-align: center;
+        }
+
+        .newsletter h2 {
+            margin-bottom: 20px;
+        }
+
+        .newsletter p {
+            max-width: 600px;
+            margin: 0 auto 30px;
+            line-height: 1.6;
+        }
+
+        .newsletter-form {
+            display: flex;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        .newsletter-form input {
+            flex: 1;
+            padding: 15px;
+            border: none;
+            border-radius: 30px 0 0 30px;
+            font-size: 1rem;
+        }
+
+        .newsletter-form button {
+            padding: 15px 30px;
+            border-radius: 0 30px 30px 0;
+            background-color: var(--secondary-color);
+            color: white;
+            border: none;
+            cursor: pointer;
+            font-weight: 600;
+            transition: background-color 0.3s ease;
+        }
+
+        .newsletter-form button:hover {
+            background-color: #c0392b;
+        }
+
+         /* Footer Styles with Animations */
+        footer {
+            background-color: var(--dark-color);
+            color: white;
+            padding: 80px 0 30px;
+            overflow: hidden;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 50px;
+        }
+
+        .footer-column {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease;
+        }
+
+        .footer-column.animated {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .footer-column:nth-child(1) { transition-delay: 0.1s; }
+        .footer-column:nth-child(2) { transition-delay: 0.2s; }
+        .footer-column:nth-child(3) { transition-delay: 0.3s; }
+        .footer-column:nth-child(4) { transition-delay: 0.4s; }
+
+        .footer-column h3 {
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .footer-column h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 50px;
+            height: 2px;
+            background-color: var(--secondary-color);
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.5s ease 0.3s;
+        }
+
+        .footer-column.animated h3::after {
+            transform: scaleX(1);
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 10px;
+            transform: translateX(-20px);
+            opacity: 0;
+            transition: all 0.4s ease;
+        }
+
+        .footer-column.animated .footer-links li {
+            transform: translateX(0);
+            opacity: 1;
+        }
+
+        /* Stagger the list items */
+        .footer-column.animated .footer-links li:nth-child(1) { transition-delay: 0.4s; }
+        .footer-column.animated .footer-links li:nth-child(2) { transition-delay: 0.5s; }
+        .footer-column.animated .footer-links li:nth-child(3) { transition-delay: 0.6s; }
+        .footer-column.animated .footer-links li:nth-child(4) { transition-delay: 0.7s; }
+        .footer-column.animated .footer-links li:nth-child(5) { transition-delay: 0.8s; }
+
+        .footer-links a {
+            transition: all 0.3s ease;
+            color: #bdc3c7;
+            display: inline-block;
+        }
+
+        .footer-links a:hover {
+            color: var(--secondary-color);
+            padding-left: 5px;
+            transform: scale(1.05);
+        }
+
+        .footer-contact p {
+            margin-bottom: 15px;
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            color: #bdc3c7;
+            transform: translateY(20px);
+            opacity: 0;
+            transition: all 0.4s ease;
+        }
+
+        .footer-column.animated .footer-contact p {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        /* Stagger the contact items */
+        .footer-column.animated .footer-contact p:nth-child(1) { transition-delay: 0.4s; }
+        .footer-column.animated .footer-contact p:nth-child(2) { transition-delay: 0.5s; }
+        .footer-column.animated .footer-contact p:nth-child(3) { transition-delay: 0.6s; }
+        .footer-column.animated .footer-contact p:nth-child(4) { transition-delay: 0.7s; }
+
+        .footer-contact i {
+            margin-top: 3px;
+            transition: transform 0.3s ease;
+        }
+
+        .footer-contact p:hover i {
+            transform: scale(1.2);
+            color: var(--secondary-color);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            transition: all 0.3s ease;
+            transform: translateY(20px);
+            opacity: 0;
+        }
+
+        .footer-column.animated .social-links a {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        /* Stagger the social icons */
+        .footer-column.animated .social-links a:nth-child(1) { transition-delay: 0.5s; }
+        .footer-column.animated .social-links a:nth-child(2) { transition-delay: 0.6s; }
+        .footer-column.animated .social-links a:nth-child(3) { transition-delay: 0.7s; }
+        .footer-column.animated .social-links a:nth-child(4) { transition-delay: 0.8s; }
+
+        .social-links a:hover {
+            background-color: var(--secondary-color);
+            transform: translateY(-5px) scale(1.1);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #bdc3c7;
+            font-size: 0.9rem;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.6s ease 0.8s;
+        }
+
+        .footer-bottom.animated {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Wave Animation */
+        .footer-wave {
+            position: absolute;
+            top: -50px;
+            left: 0;
+            width: 100%;
+            height: 50px;
+            background: url('data:image/svg+xml;utf8,<svg viewBox="0 0 1200 120" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none"><path d="M0,0V46.29c47.79,22.2,103.59,32.17,158,28,70.36-5.37,136.33-33.31,206.8-37.5C438.64,32.43,512.34,53.67,583,72.05c69.27,18,138.3,24.88,209.4,13.08,36.15-6,69.85-17.84,104.45-29.34C989.49,25,1113-14.29,1200,52.47V0Z" fill="%232c3e50" opacity=".25"/><path d="M0,0V15.81C13,36.92,27.64,56.86,47.69,72.05,99.41,111.27,165,111,224.58,91.58c31.15-10.15,60.09-26.07,89.67-39.8,40.92-19,84.73-46,130.83-49.67,36.26-2.85,70.9,9.42,98.6,31.56,31.77,25.39,62.32,62,103.63,73,40.44,10.79,81.35-6.69,119.13-24.28s75.16-39,116.92-43.05c59.73-5.85,113.28,22.88,168.9,38.84,30.2,8.66,59,6.17,87.09-7.5,22.43-10.89,48-26.93,60.65-49.24V0Z" fill="%232c3e50" opacity=".5"/><path d="M0,0V5.63C149.93,59,314.09,71.32,475.83,42.57c43-7.64,84.23-20.12,127.61-26.46,59-8.63,112.48,12.24,165.56,35.4C827.93,77.22,886,95.24,951.2,90c86.53-7,172.46-45.71,248.8-84.81V0Z" fill="%232c3e50"/></svg>') repeat-x;
+            background-size: 1200px 50px;
+            animation: waveAnimation 15s linear infinite;
+        }
+
+        @keyframes waveAnimation {
+            0% { background-position-x: 0; }
+            100% { background-position-x: 1200px; }
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(200px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-100px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(100px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+      
+
+        /* Responsive Styles */
+        @media (max-width: 992px) {
+            .hero h1 {
+                font-size: 3rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            .nav-links {
+                position: fixed;
+                top: 80px;
+                left: -100%;
+                width: 80%;
+                height: calc(100vh - 80px);
+                background-color: white;
+                flex-direction: column;
+                align-items: center;
+                padding: 40px 0;
+                transition: left 0.5s ease;
+                box-shadow: 5px 0 15px rgba(0, 0, 0, 0.1);
+            }
+
+            .nav-links.active {
+                left: 0;
+            }
+
+            .nav-links li {
+                margin: 15px 0;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero-btns {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .btn {
+                width: 100%;
+            }
+
+            .newsletter-form {
+                flex-direction: column;
+            }
+
+            .newsletter-form input {
+                border-radius: 30px;
+                margin-bottom: 10px;
+            }
+
+            .newsletter-form button {
+                border-radius: 30px;
+                width: 100%;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .hero p {
+                font-size: 1rem;
+            }
+
+            .section-title h2 {
+                font-size: 1.8rem;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+            }
+        }
+
+
+
+        /* Reviews Page Specific Styles */
+        .reviews-hero {
+            height: 60vh;
+            background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), 
+                        url('https://images.unsplash.com/photo-1529333166437-7750a6dd5a70?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1469&q=80') no-repeat center center/cover;
+            display: flex;
+            align-items: center;
+            text-align: center;
+        }
+
+        .reviews-container {
+            padding: 80px 0;
+            background-color: #f9f9f9;
+        }
+
+        .reviews-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+
+        .review-card {
+            background-color: white;
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            opacity: 0;
+            transform: translateY(30px);
+        }
+
+        .review-card.animated {
+            opacity: 1;
+            transform: translateY(0);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+
+        .review-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .reviewer-avatar {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-right: 15px;
+        }
+
+        .reviewer-info {
+            flex: 1;
+        }
+
+        .reviewer-name {
+            font-weight: 600;
+            margin-bottom: 5px;
+            color: var(--dark-color);
+        }
+
+        .review-date {
+            font-size: 0.8rem;
+            color: var(--text-light);
+        }
+
+        .product-reviewed {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .product-thumbnail {
+            width: 50px;
+            height: 50px;
+            border-radius: 5px;
+            object-fit: cover;
+            margin-right: 15px;
+        }
+
+        .product-name {
+            font-size: 0.9rem;
+            color: var(--dark-color);
+        }
+
+        .product-category {
+            font-size: 0.8rem;
+            color: var(--text-light);
+        }
+
+        .rating {
+            color: #f1c40f;
+            margin-bottom: 15px;
+        }
+
+        .rating i {
+            margin-right: 3px;
+        }
+
+        .review-text {
+            line-height: 1.6;
+            color: var(--text-color);
+            margin-bottom: 15px;
+        }
+
+        .review-images {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+            flex-wrap: wrap;
+        }
+
+        .review-image {
+            width: 80px;
+            height: 80px;
+            border-radius: 5px;
+            object-fit: cover;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+        .review-image:hover {
+            transform: scale(1.1);
+        }
+
+        .review-helpful {
+            display: flex;
+            align-items: center;
+            margin-top: 20px;
+            font-size: 0.9rem;
+        }
+
+        .helpful-btn {
+            background: none;
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            margin-right: 15px;
+            color: var(--text-light);
+            transition: color 0.3s ease;
+        }
+
+        .helpful-btn:hover {
+            color: var(--secondary-color);
+        }
+
+        .helpful-btn i {
+            margin-right: 5px;
+        }
+
+        .review-filter {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .filter-options {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            padding: 8px 15px;
+            background-color: white;
+            border: 1px solid #ddd;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 0.9rem;
+        }
+
+        .filter-btn.active, .filter-btn:hover {
+            background-color: var(--secondary-color);
+            color: white;
+            border-color: var(--secondary-color);
+        }
+
+        .write-review-btn {
+            padding: 10px 20px;
+            background-color: var(--secondary-color);
+            color: white;
+            border: none;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 600;
+        }
+
+        .write-review-btn:hover {
+            background-color: #c0392b;
+            transform: translateY(-2px);
+        }
+
+
+/* Updated Review Modal Styles for Better Responsiveness */
+
+.review-modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.8);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 2000;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s ease;
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+.review-modal.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+.review-modal-content {
+    background-color: white;
+    width: 100%;
+    max-width: 600px;
+    padding: 25px;
+    border-radius: 10px;
+    position: relative;
+    max-height: 90vh;
+    overflow-y: auto;
+    box-shadow: 0 5px 30px rgba(0, 0, 0, 0.3);
+    animation: modalFadeIn 0.3s ease;
+}
+
+.review-modal-content h2 {
+    font-size: 1.5rem;
+    margin-bottom: 20px;
+    color: var(--dark-color);
+    text-align: center;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+    color: var(--dark-color);
+}
+
+.form-control {
+    width: 100%;
+    padding: 12px 15px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    font-size: 1rem;
+    box-sizing: border-box;
+    transition: border-color 0.3s ease;
+}
+
+.form-control:focus {
+    border-color: var(--secondary-color);
+    outline: none;
+}
+
+.rating-input {
+    display: flex;
+    gap: 10px;
+    margin-top: 5px;
+}
+
+.rating-input i {
+    font-size: 1.5rem;
+    color: #ddd;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.rating-input i.fas {
+    color: #f1c40f;
+}
+
+.rating-input i:hover {
+    transform: scale(1.1);
+}
+
+.upload-btn {
+    display: inline-block;
+    padding: 10px 15px;
+    background-color: #f8f9fa;
+    border: 1px dashed #ddd;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-align: center;
+    margin-bottom: 10px;
+}
+
+.upload-btn:hover {
+    background-color: #eee;
+    border-color: var(--secondary-color);
+}
+
+.upload-btn i {
+    margin-right: 8px;
+    color: var(--secondary-color);
+}
+
+.image-preview {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.preview-thumbnail {
+    width: 80px;
+    height: 80px;
+    object-fit: cover;
+    border-radius: 5px;
+    border: 1px solid #eee;
+}
+
+/* Enhanced Responsive Adjustments */
+@media (max-width: 768px) {
+    .review-modal-content {
+        padding: 20px 15px;
+    }
+    
+    .review-modal-content h2 {
+        font-size: 1.3rem;
+    }
+    
+    .form-control {
+        padding: 10px 12px;
+    }
+    
+    .rating-input i {
+        font-size: 1.3rem;
+    }
+    
+    .upload-btn {
+        padding: 8px 12px;
+        font-size: 0.9rem;
+    }
+    
+    .preview-thumbnail {
+        width: 60px;
+        height: 60px;
+    }
+}
+
+@media (max-width: 480px) {
+    .review-modal-content {
+        padding: 15px 10px;
+    }
+    
+    .review-modal-content h2 {
+        font-size: 1.2rem;
+        margin-bottom: 15px;
+    }
+    
+    .form-group {
+        margin-bottom: 15px;
+    }
+    
+    .rating-input {
+        gap: 5px;
+    }
+    
+    .rating-input i {
+        font-size: 1.2rem;
+    }
+    
+    .preview-thumbnail {
+        width: 50px;
+        height: 50px;
+    }
+}
+
+/* Modal Animation */
+@keyframes modalFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+        /* Responsive Adjustments */
+        @media (max-width: 768px) {
+            .reviews-hero {
+                height: 50vh;
+            }
+            
+            .review-filter {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .review-card {
+                padding: 20px;
+            }
+            
+            .review-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .reviewer-avatar {
+                margin-bottom: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header (Same as index.html) -->
+    <header id="header">
+        <div class="container">
+            <nav class="navbar">
+                <a href="index.html" class="logo">Carpe <span>Diem</span></a>
+                
+                <ul class="nav-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="men.html">Men</a></li>
+                    <li><a href="women.html">Women</a></li>
+                    <li><a href="limited-edition.html">Limited Edition</a></li>
+                    <li><a href="reviews.html" class="active">Reviews</a></li>
+                    <li><a href="aboutus.html">About Us</a></li>
+                </ul>
+                
+                <div class="nav-icons">
+                    <a href="#"><i class="fas fa-user"></i></a>
+                    <a href="#"><i class="fas fa-heart"></i></a>
+                    <a href="#">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span class="cart-count">3</span>
+                    </a>
+                </div>
+                
+                <div class="mobile-menu-btn">
+                    <i class="fas fa-bars"></i>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Reviews Hero Banner -->
+    <section class="hero reviews-hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1>Customer Reviews</h1>
+                <p>See what our customers are saying about our products. Real reviews from real people who love our clothing.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Reviews Section -->
+    <section class="reviews-container">
+        <div class="container">
+            <div class="section-title">
+                <h2>What Our Customers Say</h2>
+                <p>Honest feedback from our valued customers</p>
+            </div>
+            
+            <div class="review-filter">
+                <div class="filter-options">
+                    <button class="filter-btn active">All Reviews</button>
+                    <button class="filter-btn">5 Stars</button>
+                    <button class="filter-btn">4 Stars</button>
+                    <button class="filter-btn">3 Stars</button>
+                    <button class="filter-btn">With Photos</button>
+                </div>
+                <button class="write-review-btn">Write a Review</button>
+            </div>
+            
+            <div class="reviews-grid">
+                <!-- Review 1 -->
+                <div class="review-card">
+                    <div class="review-header">
+                        <img src="https://randomuser.me/api/portraits/women/43.jpg" alt="Sarah J." class="reviewer-avatar">
+                        <div class="reviewer-info">
+                            <div class="reviewer-name">Sarah J.</div>
+                            <div class="review-date">March 15, 2023</div>
+                        </div>
+                    </div>
+                    
+                    <div class="product-reviewed">
+                        <img src="https://images.unsplash.com/photo-1551232864-3f0890e580d9?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=687&q=80" alt="Summer Floral Dress" class="product-thumbnail">
+                        <div>
+                            <div class="product-name">Summer Floral Dress</div>
+                            <div class="product-category">Women's Dresses</div>
+                        </div>
+                    </div>
+                    
+                    <div class="rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    
+                    <div class="review-text">
+                        <p>Absolutely love this dress! The fabric is so comfortable and the fit is perfect. I've received so many compliments every time I wear it. The floral pattern is even more beautiful in person than in the photos.</p>
+                    </div>
+                    
+                    <div class="review-images">
+                        <img src="https://images.unsplash.com/photo-1551232864-3f0890e580d9?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=687&q=80" alt="Dress photo" class="review-image">
+                        <img src="https://images.unsplash.com/photo-1551232864-3f0890e580d9?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=687&q=80" alt="Dress photo" class="review-image">
+                    </div>
+                    
+                    <div class="review-helpful">
+                        <button class="helpful-btn"><i class="fas fa-thumbs-up"></i> Helpful (24)</button>
+                        <button class="helpful-btn"><i class="fas fa-thumbs-down"></i> Not Helpful (2)</button>
+                    </div>
+                </div>
+                
+                <!-- Review 2 -->
+                <div class="review-card">
+                    <div class="review-header">
+                        <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Michael T." class="reviewer-avatar">
+                        <div class="reviewer-info">
+                            <div class="reviewer-name">Michael T.</div>
+                            <div class="review-date">February 28, 2023</div>
+                        </div>
+                    </div>
+                    
+                    <div class="product-reviewed">
+                        <img src="https://images.unsplash.com/photo-1529374255404-311a2a4f1fd9?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1459&q=80" alt="Premium Casual Shirt" class="product-thumbnail">
+                        <div>
+                            <div class="product-name">Premium Casual Shirt</div>
+                            <div class="product-category">Men's Shirts</div>
+                        </div>
+                    </div>
+                    
+                    <div class="rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star-half-alt"></i>
+                    </div>
+                    
+                    <div class="review-text">
+                        <p>Great quality shirt with excellent stitching. The fabric is soft yet durable. The only reason I'm not giving 5 stars is that it runs slightly large, so I'd recommend sizing down if you're between sizes.</p>
+                    </div>
+                    
+                    <div class="review-helpful">
+                        <button class="helpful-btn"><i class="fas fa-thumbs-up"></i> Helpful (12)</button>
+                        <button class="helpful-btn"><i class="fas fa-thumbs-down"></i> Not Helpful (0)</button>
+                    </div>
+                </div>
+                
+                <!-- Review 3 -->
+                <div class="review-card">
+                    <div class="review-header">
+                        <img src="https://randomuser.me/api/portraits/women/65.jpg" alt="Jennifer L." class="reviewer-avatar">
+                        <div class="reviewer-info">
+                            <div class="reviewer-name">Jennifer L.</div>
+                            <div class="review-date">February 10, 2023</div>
+                        </div>
+                    </div>
+                    
+                    <div class="product-reviewed">
+                        <img src="https://images.unsplash.com/photo-1585487000160-6ebcfceb0d03?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=734&q=80" alt="Elegant Formal Blazer" class="product-thumbnail">
+                        <div>
+                            <div class="product-name">Elegant Formal Blazer</div>
+                            <div class="product-category">Women's Blazers</div>
+                        </div>
+                    </div>
+                    
+                    <div class="rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    
+                    <div class="review-text">
+                        <p>This blazer is perfect for both office wear and evening events. The tailoring is impeccable and the fabric drapes beautifully. I've worn it to several important meetings and always feel confident and professional.</p>
+                    </div>
+                    
+                    <div class="review-images">
+                        <img src="https://images.unsplash.com/photo-1585487000160-6ebcfceb0d03?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=734&q=80" alt="Blazer photo" class="review-image">
+                    </div>
+                    
+                    <div class="review-helpful">
+                        <button class="helpful-btn"><i class="fas fa-thumbs-up"></i> Helpful (18)</button>
+                        <button class="helpful-btn"><i class="fas fa-thumbs-down"></i> Not Helpful (1)</button>
+                    </div>
+                </div>
+                
+                <!-- Review 4 -->
+                <div class="review-card">
+                    <div class="review-header">
+                        <img src="https://randomuser.me/api/portraits/men/75.jpg" alt="David K." class="reviewer-avatar">
+                        <div class="reviewer-info">
+                            <div class="reviewer-name">David K.</div>
+                            <div class="review-date">January 22, 2023</div>
+                        </div>
+                    </div>
+                    
+                    <div class="product-reviewed">
+                        <img src="https://images.unsplash.com/photo-1591047139829-d91aecb6caea?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=736&q=80" alt="Classic Denim Jacket" class="product-thumbnail">
+                        <div>
+                            <div class="product-name">Classic Denim Jacket</div>
+                            <div class="product-category">Men's Jackets</div>
+                        </div>
+                    </div>
+                    
+                    <div class="rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="far fa-star"></i>
+                    </div>
+                    
+                    <div class="review-text">
+                        <p>Solid denim jacket with good weight to it. The stitching is durable and the pockets are well placed. The only improvement I'd suggest is making the sleeves slightly longer for taller individuals.</p>
+                    </div>
+                    
+                    <div class="review-helpful">
+                        <button class="helpful-btn"><i class="fas fa-thumbs-up"></i> Helpful (8)</button>
+                        <button class="helpful-btn"><i class="fas fa-thumbs-down"></i> Not Helpful (0)</button>
+                    </div>
+                </div>
+                
+                <!-- Review 5 -->
+                <div class="review-card">
+                    <div class="review-header">
+                        <img src="https://randomuser.me/api/portraits/women/22.jpg" alt="Emily R." class="reviewer-avatar">
+                        <div class="reviewer-info">
+                            <div class="reviewer-name">Emily R.</div>
+                            <div class="review-date">January 5, 2023</div>
+                        </div>
+                    </div>
+                    
+                    <div class="product-reviewed">
+                        <img src="https://images.unsplash.com/photo-1583744946564-b52d01e2da64?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=687&q=80" alt="Premium Casual Top" class="product-thumbnail">
+                        <div>
+                            <div class="product-name">Premium Casual Top</div>
+                            <div class="product-category">Women's Tops</div>
+                        </div>
+                    </div>
+                    
+                    <div class="rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    
+                    <div class="review-text">
+                        <p>I own this top in three colors! It's so versatile - I can dress it up with a blazer for work or wear it with jeans on weekends. The fabric is breathable and has held up well after multiple washes.</p>
+                    </div>
+                    
+                    <div class="review-images">
+                        <img src="https://images.unsplash.com/photo-1583744946564-b52d01e2da64?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=687&q=80" alt="Top photo" class="review-image">
+                    </div>
+                    
+                    <div class="review-helpful">
+                        <button class="helpful-btn"><i class="fas fa-thumbs-up"></i> Helpful (15)</button>
+                        <button class="helpful-btn"><i class="fas fa-thumbs-down"></i> Not Helpful (0)</button>
+                    </div>
+                </div>
+                
+                <!-- Review 6 -->
+                <div class="review-card">
+                    <div class="review-header">
+                        <img src="https://randomuser.me/api/portraits/men/48.jpg" alt="Robert M." class="reviewer-avatar">
+                        <div class="reviewer-info">
+                            <div class="reviewer-name">Robert M.</div>
+                            <div class="review-date">December 18, 2022</div>
+                        </div>
+                    </div>
+                    
+                    <div class="product-reviewed">
+                        <img src="https://images.unsplash.com/photo-1527719327859-c6ce80353573?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=764&q=80" alt="Slim Fit Formal Suit" class="product-thumbnail">
+                        <div>
+                            <div class="product-name">Slim Fit Formal Suit</div>
+                            <div class="product-category">Men's Suits</div>
+                        </div>
+                    </div>
+                    
+                    <div class="rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star-half-alt"></i>
+                    </div>
+                    
+                    <div class="review-text">
+                        <p>Wore this suit to my brother's wedding and received numerous compliments. The fit is modern without being too tight. The fabric has a nice sheen to it. Only minor complaint is the pants could use deeper pockets.</p>
+                    </div>
+                    
+                    <div class="review-helpful">
+                        <button class="helpful-btn"><i class="fas fa-thumbs-up"></i> Helpful (10)</button>
+                        <button class="helpful-btn"><i class="fas fa-thumbs-down"></i> Not Helpful (1)</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+ 
+<!-- Updated Review Modal HTML -->
+<div class="review-modal" id="reviewModal">
+    <div class="review-modal-content">
+        <span class="modal-close" style="cursor: pointer; width: 600px;"><h1>&times;</h1></span>
+        <h2>Write a Review</h2>
+        <form id="reviewForm">
+            <div class="form-group">
+                <label for="reviewProduct">Product Reviewed</label>
+                <select id="reviewProduct" class="form-control" required>
+                    <option value="">Select a product</option>
+                    <option value="1">Summer Floral Dress</option>
+                    <option value="2">Premium Casual Shirt</option>
+                    <option value="3">Elegant Formal Blazer</option>
+                    <option value="4">Classic Denim Jacket</option>
+                    <option value="5">Premium Casual Top</option>
+                    <option value="6">Slim Fit Formal Suit</option>
+                </select>
+            </div>
+            
+            <div class="form-group">
+                <label>Your Rating</label>
+                <div class="rating-input">
+                    <i class="far fa-star" data-rating="1"></i>
+                    <i class="far fa-star" data-rating="2"></i>
+                    <i class="far fa-star" data-rating="3"></i>
+                    <i class="far fa-star" data-rating="4"></i>
+                    <i class="far fa-star" data-rating="5"></i>
+                </div>
+            </div>
+            
+            <div class="form-group">
+                <label for="reviewTitle">Review Title</label>
+                <input type="text" id="reviewTitle" class="form-control" placeholder="Summarize your experience" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="reviewText">Your Review</label>
+                <textarea id="reviewText" class="form-control" rows="4" placeholder="Share details of your experience with this product" required></textarea>
+            </div>
+            
+            <div class="form-group">
+                <label>Add Photos (Optional)</label>
+                <div class="image-upload">
+                    <label for="reviewImages" class="upload-btn">
+                        <i class="fas fa-camera"></i> Upload Photos
+                    </label>
+                    <input type="file" id="reviewImages" multiple accept="image/*" style="display: none;">
+                    <div class="image-preview" id="imagePreview"></div>
+                </div>
+            </div>
+            
+            <button type="submit" class="btn" style="width: 100%; margin-top: 15px; padding: 12px;">Submit Review</button>
+        </form>
+    </div>
+</div>
+
+    <!-- Footer (Same as index.html) -->
+    <footer>
+        <div class="footer-wave"></div>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>About Us</h3>
+                    <p>The Carpe Diem Store is a premium fashion destination offering high-quality clothing for men and women who appreciate style and comfort.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-pinterest"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="men.html">Shop Men</a></li>
+                        <li><a href="women.html">Shop Women</a></li>
+                        <li><a href="limited-edition.html">Limited Edition</a></li>
+                        <li><a href="reviews.html">Reviews</a></li>
+                        <li><a href="aboutus.html">About Us</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Customer Service</h3>
+                    <ul class="footer-links">
+                        <li><a href="contactus.html">Contact Us</a></li>
+                        <li><a href="#">FAQs</a></li>
+                        <li><a href="#">Shipping Policy</a></li>
+                        <li><a href="#">Returns & Exchanges</a></li>
+                        <li><a href="#">Size Guide</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Contact Info</h3>
+                    <div class="footer-contact">
+                        <p><i class="fas fa-map-marker-alt"></i> 123 Fashion Street, Style City, SC 12345</p>
+                        <p><i class="fas fa-phone"></i> +1 (123) 456-7890</p>
+                        <p><i class="fas fa-envelope"></i> info@thecarpediemstore.com</p>
+                        <p><i class="fas fa-clock"></i> Mon-Fri: 9AM - 6PM</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2023 The Carpe Diem Store. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile Menu Toggle (Same as index.html)
+        const mobileMenuBtn = document.querySelector('.mobile-menu-btn');
+        const navLinks = document.querySelector('.nav-links');
+        
+        mobileMenuBtn.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+            mobileMenuBtn.innerHTML = navLinks.classList.contains('active') ? 
+                '<i class="fas fa-times"></i>' : '<i class="fas fa-bars"></i>';
+        });
+        
+        // Header Scroll Effect (Same as index.html)
+        const header = document.getElementById('header');
+        
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 100) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+        
+        // Footer Animation (Same as index.html)
+        const animateFooter = () => {
+            const footerColumns = document.querySelectorAll('.footer-column');
+            const footerBottom = document.querySelector('.footer-bottom');
+            const footerPosition = document.querySelector('footer').getBoundingClientRect().top;
+            const screenPosition = window.innerHeight / 1.2;
+
+            if (footerPosition < screenPosition) {
+                footerColumns.forEach(column => {
+                    column.classList.add('animated');
+                });
+                footerBottom.classList.add('animated');
+            }
+        };
+
+        // Animate review cards on scroll
+        const animateReviews = () => {
+            const reviewCards = document.querySelectorAll('.review-card');
+            
+            reviewCards.forEach((card, index) => {
+                const cardPosition = card.getBoundingClientRect().top;
+                const screenPosition = window.innerHeight / 1.3;
+                
+                if (cardPosition < screenPosition) {
+                    setTimeout(() => {
+                        card.classList.add('animated');
+                    }, index * 100);
+                }
+            });
+        };
+
+        // Filter reviews
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                filterBtns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                // In a real implementation, you would filter the reviews here
+            });
+        });
+
+// Enhanced JavaScript for Review Modal
+document.addEventListener('DOMContentLoaded', function() {
+    const reviewModal = document.getElementById('reviewModal');
+    const writeReviewBtn = document.querySelector('.write-review-btn');
+    const modalClose = document.querySelector('.review-modal .modal-close');
+    
+    // Improved modal open/close handling
+    function openModal() {
+        reviewModal.classList.add('active');
+        document.body.style.overflow = 'hidden';
+        document.body.style.touchAction = 'none'; // Prevent scrolling on mobile
+    }
+    
+    function closeModal() {
+        reviewModal.classList.remove('active');
+        document.body.style.overflow = 'auto';
+        document.body.style.touchAction = '';
+    }
+    
+    writeReviewBtn.addEventListener('click', openModal);
+    modalClose.addEventListener('click', closeModal);
+    
+    reviewModal.addEventListener('click', (e) => {
+        if (e.target === reviewModal) {
+            closeModal();
+        }
+    });
+    
+    // Enhanced star rating with touch support
+    const stars = document.querySelectorAll('.rating-input i');
+    stars.forEach(star => {
+        star.addEventListener('click', setRating);
+        star.addEventListener('touchstart', setRating, { passive: true });
+    });
+    
+    function setRating(e) {
+        e.preventDefault();
+        const rating = parseInt(this.getAttribute('data-rating'));
+        stars.forEach((s, index) => {
+            if (index < rating) {
+                s.classList.remove('far');
+                s.classList.add('fas');
+            } else {
+                s.classList.remove('fas');
+                s.classList.add('far');
+            }
+        });
+    }
+    
+    // Improved image upload with better mobile support
+    const imageUpload = document.getElementById('reviewImages');
+    const imagePreview = document.getElementById('imagePreview');
+    
+    imageUpload.addEventListener('change', handleImageUpload);
+    
+    function handleImageUpload() {
+        imagePreview.innerHTML = '';
+        const files = imageUpload.files;
+        
+        if (files.length > 5) {
+            alert('You can upload a maximum of 5 images');
+            imageUpload.value = '';
+            return;
+        }
+        
+        for (let i = 0; i < files.length; i++) {
+            if (!files[i].type.match('image.*')) {
+                continue;
+            }
+            
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const imgContainer = document.createElement('div');
+                imgContainer.style.position = 'relative';
+                imgContainer.style.display = 'inline-block';
+                
+                const img = document.createElement('img');
+                img.src = e.target.result;
+                img.classList.add('preview-thumbnail');
+                
+                const removeBtn = document.createElement('button');
+                removeBtn.innerHTML = '&times;';
+                removeBtn.style.position = 'absolute';
+                removeBtn.style.top = '-10px';
+                removeBtn.style.right = '-10px';
+                removeBtn.style.background = 'red';
+                removeBtn.style.color = 'white';
+                removeBtn.style.border = 'none';
+                removeBtn.style.borderRadius = '50%';
+                removeBtn.style.width = '20px';
+                removeBtn.style.height = '20px';
+                removeBtn.style.display = 'flex';
+                removeBtn.style.alignItems = 'center';
+                removeBtn.style.justifyContent = 'center';
+                removeBtn.style.cursor = 'pointer';
+                removeBtn.addEventListener('click', () => {
+                    imgContainer.remove();
+                    updateFileInput();
+                });
+                
+                imgContainer.appendChild(img);
+                imgContainer.appendChild(removeBtn);
+                imagePreview.appendChild(imgContainer);
+            }
+            reader.readAsDataURL(files[i]);
+        }
+    }
+    
+    function updateFileInput() {
+        // In a real implementation, you would update the FileList
+        // This is a simplified version for demonstration
+        console.log('Files updated');
+    }
+    
+    // Enhanced form submission with better mobile support
+    const reviewForm = document.getElementById('reviewForm');
+    reviewForm.addEventListener('submit', function(e) {
+        e.preventDefault();
+        
+        // Validate rating
+        const hasRating = document.querySelector('.rating-input .fas');
+        if (!hasRating) {
+            alert('Please select a rating');
+            return;
+        }
+        
+        // Show loading state
+        const submitBtn = reviewForm.querySelector('button[type="submit"]');
+        const originalText = submitBtn.textContent;
+        submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Submitting...';
+        submitBtn.disabled = true;
+        
+        // Simulate form submission
+        setTimeout(() => {
+            alert('Thank you for your review!');
+            closeModal();
+            reviewForm.reset();
+            imagePreview.innerHTML = '';
+            stars.forEach(star => {
+                star.classList.remove('fas');
+                star.classList.add('far');
+            });
+            
+            // Reset button state
+            submitBtn.textContent = originalText;
+            submitBtn.disabled = false;
+        }, 1500);
+    });
+    
+    // Better touch handling for mobile devices
+    document.addEventListener('touchmove', function(e) {
+        if (reviewModal.classList.contains('active')) {
+            e.preventDefault();
+        }
+    }, { passive: false });
+});
+        // Run animations on load and scroll
+        window.addEventListener('load', () => {
+            animateFooter();
+            animateReviews();
+        });
+
+        window.addEventListener('scroll', () => {
+            animateFooter();
+            animateReviews();
+        });
+    </script>
+</body>
+</html>
